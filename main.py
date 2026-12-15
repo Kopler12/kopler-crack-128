@@ -2,6 +2,14 @@ from os import environ, listdir, makedirs
 from os.path import join
 from math import gcd, isqrt
 
+# Reviser note: the whole trick here is pushing work into C primitives.
+# Python-level loops only orchestrate; every heavy operation (gcd, modular
+# exponentiation, big multiplication inside the rho walk) runs in CPython's
+# C core, so the per-number cost stays dominated by a handful of calls
+# rather than by bytecode. Sorting the hard composites descending also
+# matters: pairing two similarly-sized monsters keeps the shared modulus
+# balanced, which shortens the expected walk before a collision shows up.
+
 # Sieve the primes below 1000 and their product (the primorial). One gcd
 # against the primorial tells us whether a number has any small factor at
 # all, which is far cheaper than trial-dividing every number by 168 primes.

@@ -38,6 +38,11 @@ factors per number, in non-decreasing order with multiplicity, to
 python3 -P -s main.py   # reads /input/<id>.in, writes /output/<id>.out
 ```
 
+A note from the reviser pass: nothing here needs a compiled extension or a
+third-party package, which keeps startup instant and the run reproducible
+anywhere CPython 3 runs — the speed comes from choosing algorithms whose
+inner loops already live in C.
+
 Verified against all four public examples of the bounty (brief example,
 edge numbers, practice test, full 128-number test) plus synthetic stress
 sets: products of two primes near 2^31, published strong pseudoprimes,
